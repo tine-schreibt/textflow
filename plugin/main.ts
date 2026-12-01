@@ -3757,8 +3757,9 @@ ${pseudoElement}
     if (existingStyle) {
       existingStyle.remove();
     }
-    // I should remove explorer decoration here, too, but the function never gets a chance
-    // to  finish.
+
+    // this never gets a chance to finish, but for completeness' sake...
+    void this.unDecorateSourceNotes();
 
     // ------------ Remove listeners -----------
 
