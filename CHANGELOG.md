@@ -1,3 +1,8 @@
+#### 0.4.31 
+
+- fixed duplicated ID for the command to rebuild as opposite type
+
+
 #### 0.4.30
 
 - fixed some logic around embed checks, the setting tab and the menu bar

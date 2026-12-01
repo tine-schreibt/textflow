@@ -659,7 +659,7 @@ export default class TextFlowPlugin extends Plugin {
     // ---------------------------------------------------------------
     // switch type of flow in active note
     this.addCommand({
-      id: "text-flow-export-flow",
+      id: "text-flow-rebuild-as-opposite-type",
       name: this.t("main.registerCommand rebuild as opposite type"),
       editorCheckCallback: (
         checking: boolean,
@@ -3743,17 +3743,6 @@ ${pseudoElement}
 
     this.addListeners();
 
-    // this.registerEditorExtension(
-    //   Prec.highest(
-    //     keymap.of([
-    //       {
-    //         key: "Mod-Shift-z", // Ctrl-Shift-Z on Linux/Windows, Cmd-Shift-Z on Mac
-    //         run: redo,
-    //       },
-    //     ]),
-    //   ),
-    // );
-
     this.registerCommands();
   }
 
@@ -3785,24 +3774,6 @@ ${pseudoElement}
     if (fileExplorer && this.boundFileExplorerClick) {
       fileExplorer.removeEventListener("click", this.boundFileExplorerClick);
     }
-
-    // This part consistently gets interrupted, leaving the editor in a broken state
-    // the compartments only fire when there's a flow in the leaf anyway, so leaving
-    // them for Obsidian to clean up is the less disruptive choice.
-    /*  // ------------ RESET compartments to []
-    for (const leafID of Object.keys(this.listenerBasket)) {
-      if (leafID.endsWith("-changes")) continue;
-      const leaves = this.app.workspace.getLeavesOfType("markdown");
-      const targetLeaf = leaves.find(
-        (leaf) => this.settingsTabFunctions.getLeafID(leaf) === leafID,
-      );
-      if (targetLeaf?.view instanceof MarkdownView) {
-        const cmView = this.settingsTabFunctions.getEditorCM(
-          targetLeaf.view.editor,
-        );
-        if (cmView) this.resetCompartments(leafID, cmView);
-      }
-    }*/
 
     // --------------- REMOVE menu bar ------------------
     this.app.workspace.iterateAllLeaves((leaf) => {
