@@ -764,8 +764,8 @@ export class MenuBar {
           cls: `menu-bar-navigation-dropdown-scrollable`,
         });
 
-        let inclusiveCursorArray: [string, number, number][] = [];
-        let exclusiveCursorArray: [string, number, number][] = [];
+        let inclusiveCursorArray: [string, number, number][];
+        let exclusiveCursorArray: [string, number, number][];
         if (
           Object.keys(
             this.plugin.settings.flows[this.flowName].persistentCursors,

@@ -1,12 +1,19 @@
 # Ignore everything
 *
-# except for plugin
+
+# but especially ignore node_modules! 
+node_modules/
+**/.DS_Store
+
+# now don't ignore the plugin
 !plugin/
 !plugin/**
 !src/
-!src/*+
 !lang/
 !lang/**
+!embeds
+!embeds/**
+
 # and also: 
 !manifest.json
 !styles.css
@@ -21,11 +28,6 @@
 !.github/**
 !package.json
 !package-lock.json
-!yarn.lock
 !esbuild.config.mjs
 !eslint.config.mjs
 !tsconfig.json
-
-# but especially ignore node_modules! 
-node_modules/
-**/.DS_Store

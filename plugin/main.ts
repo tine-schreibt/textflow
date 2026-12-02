@@ -813,14 +813,14 @@ export default class TextFlowPlugin extends Plugin {
         `;
     activeDocument.head.appendChild(hiddenStyle);
   };
-
   // ----- DECORATE SOURCE NOTES IN FILE EXPLORER -----------
   decorateSourceNotes = async (mode: Types.CalculationMode) => {
     // this.settingsTabFunctions.callStack("decorateSourceNotes");
     let path = "";
     let handledPathsArray: string[] = [];
     const unsyncedPathsArray: string[] = [];
-    let decoStyle = "";
+
+    let decoStyle;
 
     // find the active region path
     let activeRegionPath: string | undefined = "";
@@ -913,7 +913,7 @@ export default class TextFlowPlugin extends Plugin {
               ? `var(--color-accent)`
               : `var(--nav-item-color)`;
 
-          // The CSS part was written by Claude and refined by ChatGPT, amy logic is by me
+          // The CSS part was written by Claude and refined by ChatGPT, any logic is by me
           pseudoElement = `position: relative !important;
       }
       div[data-path='${this.escapeSelector(cleanPath)}']::before {
@@ -936,7 +936,9 @@ export default class TextFlowPlugin extends Plugin {
       )}'] .nav-folder-title-content {
         position: relative !important;
         z-index: 2 !important;`;
-        } else {
+        }
+        //---------------------------------------------
+        else {
           // If they want an outline instead...
           // check the colour
           if (this.settings.activeRegionHighlight === "olAccent") {
@@ -1017,7 +1019,7 @@ ${pseudoElement}
   }
   `;
       }
-      // Style for unsynced stuff
+      // Style for unsynced stuff -------------------
       if (decoStyle === "unsynced") {
         styleContent = `
           div[data-path='${this.escapeSelector(cleanPath)}'] {
@@ -1080,7 +1082,8 @@ ${pseudoElement}
     // -------- MORE LOGIC -----------------
     // handle general paths
     const handledPaths: { [key: string]: boolean } = {};
-    let flowArray: string[] = [];
+
+    let flowArray: string[];
 
     // if we redo, we need all flows, else we just need the active ones
     if (mode === "redo") {
@@ -1182,7 +1185,7 @@ ${pseudoElement}
     });
   };
 
-  // ---------------------------------------------------------------
+  //---------------------------------------------------------------
   //------ function to clean up paths for CSS handling; used by deco function
   // written by Claude
   escapeSelector = (str: string): string => {
@@ -1200,7 +1203,7 @@ ${pseudoElement}
   // this little thing was written by Claude and painstakingly fixed by me
   getUniqueFileName = (basePath: string, inputName: string = "_untitled") => {
     let number = 0;
-    let fullPath = "";
+    let fullPath;
     let nakedName = "";
 
     if (inputName.endsWith(".md")) {
@@ -1982,7 +1985,6 @@ ${pseudoElement}
                 if (view.menuBar) {
                   view.menuBar.refresh(view.contentEl);
                 }
-                callRefresh = false;
               }
 
               // update source decoration

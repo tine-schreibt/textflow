@@ -1423,12 +1423,12 @@ export class FlowSwitcherModal extends Modal {
       ) {
         goOpen = "no-go";
         goRebuild = "must";
-        goSync = "no-go";
+        //goSync = "no-go";
       }
 
       if (this.plugin.flowOutOfSync.includes(inactiveFlow)) {
         goRebuild = "must";
-        goSync = "no-go";
+        //goSync = "no-go";
       }
 
       // ----------- OPEN BUTTON ------------
@@ -1586,7 +1586,7 @@ export class FuzzyNavModal extends FuzzySuggestModal<Types.SuggestionItem> {
     void super.onOpen();
 
     let placeholderText = "Search for flows and paths...";
-    let currentActiveleafID = "";
+    let currentActiveleafID;
     if (this.activeFlowName) {
       const view = this.app.workspace.getActiveViewOfType(MarkdownView);
       if (view) {

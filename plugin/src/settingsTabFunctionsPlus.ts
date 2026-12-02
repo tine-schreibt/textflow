@@ -732,7 +732,7 @@ export class settingsTabFunctions {
 
     //--- INCLUDED and EXCLUDED TAGS - strip # --------------------------------
     const tagCleanup = (tagString: string) => {
-      let nonEmptyTagArray: string[] = [];
+      let nonEmptyTagArray: string[];
       const tagArray = tagString.split(",");
       nonEmptyTagArray = tagArray
         .map((tag) => {
@@ -1022,7 +1022,7 @@ export class settingsTabFunctions {
     const bookmarks = (this.app as Types.ObsidianApp).internalPlugins.plugins
       .bookmarks.instance;
     const bookmarkItems = bookmarks.items;
-    let bookmarkedNotePathsArray: string[] = [];
+    let bookmarkedNotePathsArray: string[];
 
     //-- Function to navigate to the group and dissect out its contents, written by Claude
     const navigateToGroup = (
@@ -1423,17 +1423,6 @@ export class settingsTabFunctions {
       mapValueBasket,
       caller,
     );
-
-    // null the value basket, just to be thorough
-    mapValueBasket = {
-      concatenatedFileContents: "",
-      basicUUID: "",
-      invisibleUUID: "",
-      flowOrder: 0,
-      singleFileContent: "",
-      currentEnd: 0,
-      idDivider: "",
-    };
 
     this.resetFlowBuildBasket(flowReBuildBasket);
     // reset the out of sync array
@@ -2186,6 +2175,8 @@ export class settingsTabFunctions {
   };
 
   //--------------------------------------------------
+  makeDecoCSS = (style: string, highlight: string) => {};
+
   // The arrays with the deco stuff, which I made, one by one, by hand. Because I like pain sometimes.
   explorerDecoArray: Types.DecorationEntry[] = [
     ["--", "", "large-high-contrast-neutral", "large-high-contrast-unsynced"],
